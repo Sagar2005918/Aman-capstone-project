@@ -6,4 +6,4 @@ resources:
 images:
   - name: ghcr.io/sagar2005918/aman-capstone-project
     newName: ghcr.io/sagar2005918/aman-capstone-project
-    newTag: sha-41bda5e9ad5bc7a10ed240cab8f9cb872bd80f6e
+    newTag: sha-c1d1e7c491c9cec36a2f0b888e77bc9c4b80e035
