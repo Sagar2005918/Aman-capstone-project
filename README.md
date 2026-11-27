@@ -57,7 +57,8 @@ Open **http://localhost:8090**. Run tests with `docker compose -f compose.test.y
 
 ## Project documents
 
-- [Capstone report](docs/REPORT.md)
+- [Detailed capstone report (PDF, approximately 40 pages)](docs/Campus_Event_Hub_DevOps_Capstone_Report.pdf)
+- [Capstone report summary](docs/REPORT.md)
 - [Setup, operations and rollback runbook](docs/RUNBOOK.md)
 - [Viva preparation](docs/VIVA_GUIDE.md)
 
