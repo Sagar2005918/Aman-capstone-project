@@ -6,4 +6,4 @@ resources:
 images:
   - name: ghcr.io/sagar2005918/aman-capstone-project
     newName: ghcr.io/sagar2005918/aman-capstone-project
-    newTag: sha-initial
+    newTag: sha-${GITHUB_SHA}
