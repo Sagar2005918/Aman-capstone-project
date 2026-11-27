@@ -1,6 +1,6 @@
 services:
   test:
     build: .
-    command: ["pytest"]
+    command: ["python", "-m", "pytest"]
     environment:
       AUTO_INIT_DB: "false"
