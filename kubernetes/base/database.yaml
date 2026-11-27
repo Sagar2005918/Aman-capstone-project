@@ -1,0 +1,43 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: eventhub-db
+  namespace: campus-event-hub
+spec:
+  clusterIP: None
+  selector: {app: eventhub-db}
+  ports: [{port: 5432, targetPort: 5432}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: eventhub-db
+  namespace: campus-event-hub
+spec:
+  serviceName: eventhub-db
+  replicas: 1
+  selector:
+    matchLabels: {app: eventhub-db}
+  template:
+    metadata:
+      labels: {app: eventhub-db}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports: [{containerPort: 5432}]
+          env:
+            - {name: POSTGRES_DB, value: eventhub}
+            - {name: POSTGRES_USER, value: eventhub}
+            - {name: POSTGRES_PASSWORD, valueFrom: {secretKeyRef: {name: eventhub-secret, key: DB_PASSWORD}}}
+          volumeMounts: [{name: data, mountPath: /var/lib/postgresql/data}]
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+          readinessProbe: {exec: {command: ["sh", "-c", "pg_isready -U eventhub -d eventhub"]}, initialDelaySeconds: 5, periodSeconds: 5}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 2Gi}}

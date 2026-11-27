@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+terraform/.terraform/
+terraform/*.tfstate*
+.DS_Store
+
+# Local Kubernetes secret; never commit real credentials
+kubernetes/base/secret.yaml

@@ -1,0 +1,24 @@
+# Apply this second deployment, wait for readiness, then switch Service selector to track: green.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eventhub-green
+  namespace: campus-event-hub
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: eventhub, track: green}
+  template:
+    metadata:
+      labels: {app: eventhub, track: green}
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/OWNER/REPOSITORY:green-tag
+          ports: [{containerPort: 8000, name: http}]
+          envFrom: [{configMapRef: {name: eventhub-config}}, {secretRef: {name: eventhub-secret}}]
+          env: [{name: APP_VERSION, value: green}]
+          readinessProbe: {httpGet: {path: /health/ready, port: http}, periodSeconds: 5}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 256Mi}

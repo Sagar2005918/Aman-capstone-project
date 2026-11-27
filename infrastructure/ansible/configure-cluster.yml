@@ -1,0 +1,23 @@
+---
+- name: Prepare local Kubernetes namespace for Event Hub
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Create project namespace
+      kubernetes.core.k8s:
+        state: present
+        definition:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: campus-event-hub
+            labels: {app.kubernetes.io/part-of: campus-event-hub}
+    - name: Apply default resource quota
+      kubernetes.core.k8s:
+        state: present
+        definition:
+          apiVersion: v1
+          kind: ResourceQuota
+          metadata: {name: eventhub-quota, namespace: campus-event-hub}
+          spec:
+            hard: {requests.cpu: "2", requests.memory: 2Gi, limits.cpu: "4", limits.memory: 4Gi, pods: "12"}

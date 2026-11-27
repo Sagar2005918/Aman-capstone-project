@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-eventhub}
+      POSTGRES_USER: ${POSTGRES_USER:-eventhub}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  app:
+    build: .
+    ports: ["8090:8000"]
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-eventhub}
+      DB_USER: ${DB_USER:-eventhub}
+      DB_PASSWORD: ${DB_PASSWORD:-change-me-local}
+      APP_VERSION: ${APP_VERSION:-local}
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-change-me-local}
+    depends_on:
+      db: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  postgres-data:
