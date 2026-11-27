@@ -4,6 +4,6 @@ namespace: campus-event-hub
 resources:
   - ../../base
 images:
-  - name: ghcr.io/OWNER/REPOSITORY
-    newName: ghcr.io/OWNER/REPOSITORY
+  - name: ghcr.io/sagar2005918/aman-capstone-project
+    newName: ghcr.io/sagar2005918/aman-capstone-project
     newTag: sha-initial

@@ -19,7 +19,7 @@ Open `http://localhost:8090`. API: `GET /api/events`; readiness: `GET /health/re
 
 ## 3. Prepare GitHub delivery
 
-Create a GitHub repository and replace `OWNER/REPOSITORY` in `kubernetes/base/app.yaml`, `kubernetes/overlays/prod/kustomization.yaml` and `infrastructure/argocd-application.yaml`. Enable GitHub Actions and package visibility. The workflow uses `GITHUB_TOKEN`; grant the repo Actions permission to write packages and contents. Protect `main` and require the verify job for pull requests.
+This repository is `Sagar2005918/Aman-capstone-project`; Kubernetes and Argo CD manifests use this repository and the image `ghcr.io/sagar2005918/aman-capstone-project`. Enable GitHub Actions and configure the GHCR package to allow the Kubernetes cluster to pull the image. The workflow uses `GITHUB_TOKEN`; grant the repo Actions permission to write packages and contents. Protect `main` and require the verify job for pull requests.
 
 ## 4. Create a local cluster
 
@@ -33,7 +33,7 @@ ansible-galaxy collection install kubernetes.core
 ansible-playbook configure-cluster.yml
 ```
 
-Create a local secret file from `kubernetes/base/secret.example.yaml`, replace credentials, then apply it. Do not commit `secret.yaml`.
+Create `kubernetes/base/secret.yaml` from `kubernetes/base/secret.example.yaml`, replace credentials, then apply it. Do not commit `secret.yaml`.
 
 ```bash
 kubectl apply -f ../../kubernetes/base/secret.yaml

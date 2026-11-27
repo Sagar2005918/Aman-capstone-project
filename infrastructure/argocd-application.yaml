@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/OWNER/REPOSITORY.git
+    repoURL: https://github.com/Sagar2005918/Aman-capstone-project.git
     targetRevision: main
     path: kubernetes/overlays/prod
   destination:

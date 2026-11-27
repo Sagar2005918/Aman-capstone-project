@@ -48,8 +48,8 @@ Open **http://localhost:8090**. Run tests with `docker compose -f compose.test.y
 
 ## Publish and deploy
 
-1. Create a GitHub repository for this project and push `main`.
-2. Replace every `OWNER/REPOSITORY` placeholder in Kubernetes and Argo CD manifests.
+1. This project is already in `Sagar2005918/Aman-capstone-project`.
+2. The Kubernetes and Argo CD manifests are configured for this repository; update the GHCR package settings before deploying.
 3. Ensure Actions can write packages and contents; protect `main` and require the CI checks.
 4. Install Kind, Terraform, kubectl, Ansible and Argo CD; follow [the runbook](docs/RUNBOOK.md).
 5. Configure a Kubernetes Secret from `kubernetes/base/secret.example.yaml` and never commit real secret values.

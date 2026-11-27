@@ -21,7 +21,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: app
-          image: ghcr.io/OWNER/REPOSITORY:replace-me
+          image: ghcr.io/sagar2005918/aman-capstone-project:replace-me
           ports: [{name: http, containerPort: 8000}]
           envFrom: [{configMapRef: {name: eventhub-config}}, {secretRef: {name: eventhub-secret}}]
           env:

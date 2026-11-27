@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: ghcr.io/OWNER/REPOSITORY:green-tag
+          image: ghcr.io/sagar2005918/aman-capstone-project:green-tag
           ports: [{containerPort: 8000, name: http}]
           envFrom: [{configMapRef: {name: eventhub-config}}, {secretRef: {name: eventhub-secret}}]
           env: [{name: APP_VERSION, value: green}]
